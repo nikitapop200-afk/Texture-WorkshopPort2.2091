@@ -742,21 +742,6 @@ void TWSLayer::keyBackClicked() {
     onClose(nullptr);
 }
 
-void TWSLayer::textChanged(CCTextInputNode* node) {
-    if (node->getTag() == 12) {
-        boobs::search = inp->getString();
-
-        this->unschedule(schedule_selector(TWSLayer::doThingIdrk));
-        this->scheduleOnce(schedule_selector(TWSLayer::doThingIdrk), 1.5f);    
-    } else if (node->getTag() == 13) {
-        boobs::creatorSearch = creatorInp->getString();
-
-        this->unschedule(schedule_selector(TWSLayer::doThingIdrk));
-        this->scheduleOnce(schedule_selector(TWSLayer::doThingIdrk), 1.5f);   
-    }
-
-}
-
 void TWSLayer::doThingIdrk(float) {
     getTexturePacks(boobs::search);
     getTexturePacksCount(boobs::search);
