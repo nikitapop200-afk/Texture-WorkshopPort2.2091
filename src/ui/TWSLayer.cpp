@@ -772,6 +772,12 @@ void TWSLayer::onFilter(CCObject*) {
     );
 }
 
+voidTWSLayer::onAnimFinish() {
+    if (!filtersDown) {
+        filterMenu->setVisible(false);
+    }
+}
+
 TWSLayer::~TWSLayer()
 {
     //boobs::search = "";
