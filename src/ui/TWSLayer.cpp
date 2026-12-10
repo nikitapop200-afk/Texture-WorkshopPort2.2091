@@ -772,7 +772,7 @@ void TWSLayer::onFilter(CCObject*) {
     );
 }
 
-voidTWSLayer::onAnimFinish() {
+void TWSLayer::onAnimFinish() {
     if (!filtersDown) {
         filterMenu->setVisible(false);
     }
