@@ -266,14 +266,13 @@ bool TWSLayer::init() {
     inp->setPosition(ccp(18, 208));
     inp->hideBG();
     inp->setScale(0.7); // this is so fucking scuffed dude but i guess it works
-    auto inputNode = inp->getInputNode();
-    inputNode->setTag(12);
-    inputNode->setPositionY(inputNode->getPositionY() - 5);
-    inputNode->setPositionX(5);
-    inputNode->m_textLabel->setAnchorPoint(ccp(0, 0.5));
-    inputNode->m_textLabel->setScale(0.6);
-    inp->setDelegate(this);
+    inp->setAlignment(Label::Alignment::Left);
     inp->setCommonFilter(CommonFilter::Any);
+    inp->setCallback([this](std::string_view text) {
+    boobs::search = std::string(text);
+    this->unschedule(schedule_selector(TWSLayer::doThingIdrk));
+    this->scheduleOnce(schedule_selector(TWSLayer::doThingIdrk), 1.5f);
+    });
 
     filterPopdown = CCSprite::createWithSpriteFrameName("TWS_FiltersPopdown.png"_spr);
     this->outline->addChild(filterPopdown);
@@ -288,14 +287,16 @@ bool TWSLayer::init() {
     filterMenu->setPosition(filterPopdown->getContentSize() / 2);
 
     creatorInp = TextInput::create(85, "Creator", "bigFont.fnt");
-    creatorInp->setTag(13);
-    creatorInp->setDelegate(this);
     creatorInp->setCommonFilter(CommonFilter::Any);
     creatorInp->setScale(0.675);
     filterMenu->addChild(creatorInp);
-    creatorInp->getInputNode()->setTag(13);
     creatorInp->setPositionX(113);
     creatorInp->setZOrder(1);
+    creatorInp->setCallback([this](std::string_view text) {
+    boobs::creatorSearch = std::string(text);
+    this->unschedule(schedule_selector(TWSLayer::doThingIdrk));
+    this->scheduleOnce(schedule_selector(TWSLayer::doThingIdrk), 1.5f);
+    });
 
     auto fuckTouchPrio = CCSprite::createWithSpriteFrameName("TWS_ButtonLarge.png"_spr);
     fuckTouchPrio->setScaleX(0.8);
@@ -784,12 +785,6 @@ void TWSLayer::onFilter(CCObject*) {
             nullptr
         )
     );
-}
-
-void TWSLayer::onAnimFinish() {
-    if (!filtersDown) {
-        filterMenu->setVisible(false);
-    }
 }
 
 TWSLayer::~TWSLayer()
